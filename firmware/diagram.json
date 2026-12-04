@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "author": "Suraj Maurya",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid1",
+      "top": 24.45,
+      "left": -660.44,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -131.26,
+      "left": -354.97,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid2",
+      "top": 398.85,
+      "left": -650.84,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 180.4,
+      "left": 326.4,
+      "attrs": { "hornColor": "#ccc" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": -138, "left": 253.4, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -138,
+      "left": 301.4,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -43.2,
+      "left": 287.45,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -43.2,
+      "left": 239.45,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -84, "left": 405, "attrs": { "volume": "0.1" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "rfid1:3.3V", "esp:3V3.1", "red", [ "h0" ] ],
+    [ "rfid1:GND", "esp:GND.2", "black", [ "h-19.2", "v-86.4", "h533.03" ] ],
+    [ "rfid1:SDA", "esp:10", "violet", [ "h48", "v76.98" ] ],
+    [ "rfid1:SCK", "esp:12", "blue", [ "h38.4", "v105.78" ] ],
+    [ "rfid1:MOSI", "esp:11", "green", [ "h28.8", "v105.78" ] ],
+    [ "rfid1:MISO", "esp:13", "gold", [ "h19.2", "v134.58" ] ],
+    [ "rfid1:RST", "esp:9", "orange", [ "h9.6", "v124.98" ] ],
+    [ "oled1:VCC", "esp:3V3.2", "red", [ "h67.35", "v163.38" ] ],
+    [ "esp:GND.2", "oled1:GND", "black", [ "v-38.58", "h-302.63", "v-115.2" ] ],
+    [ "oled1:SCL", "esp:7", "purple", [ "h67.5", "v211.38" ] ],
+    [ "oled1:SDA", "esp:8", "purple", [ "h67.27", "v259.38" ] ],
+    [ "rfid2:SCK", "esp:12", "green", [ "h0" ] ],
+    [ "rfid2:MOSI", "esp:11", "green", [ "h0" ] ],
+    [ "rfid2:MISO", "esp:13", "green", [ "h0" ] ],
+    [ "rfid2:SDA", "esp:14", "green", [ "h0" ] ],
+    [ "rfid2:RST", "esp:6", "green", [ "h0" ] ],
+    [ "rfid2:3.3V", "esp:3V3.1", "green", [ "h345.6", "v-307.2" ] ],
+    [ "rfid2:GND", "esp:GND.2", "black", [ "h537.6", "v-431.82" ] ],
+    [ "servo1:PWM", "esp:21", "green", [ "h-201.6", "v-57.22" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h-192", "v-18.92" ] ],
+    [ "servo1:GND", "esp:GND.2", "black", [ "h-182.4", "v-201.6" ] ],
+    [ "led1:C", "r2:1", "green", [ "v0" ] ],
+    [ "led2:C", "r1:1", "green", [ "v0" ] ],
+    [ "r2:2", "esp:GND.2", "black", [ "v8.4", "h-177.37" ] ],
+    [ "r1:2", "r2:2", "black", [ "v8.4", "h-48" ] ],
+    [ "led2:A", "esp:39", "red", [ "v0" ] ],
+    [ "led1:A", "esp:40", "red", [ "v0" ] ],
+    [ "bz1:1", "esp:GND.2", "black", [ "v19.2", "h-340.57" ] ],
+    [ "bz1:2", "esp:38", "red", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
