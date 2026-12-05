@@ -14,7 +14,17 @@
 #include "src/application/attendance.h"
 #include "src/application/access_controller.h"
 
+
+
+
+// ==========================================
+// WIFI AND API CLIENT
+// ==========================================
 #include "src/network/wifi_manager.h"
+#include "src/network/api_client.h"
+
+ApiClient apiClient;
+bool apiTestCompleted = false;
 
 // ==========================================
 // HARDWARE OBJECTS
@@ -90,6 +100,58 @@ void scanReader(
 
   Serial.println("--------------------------");
 }
+
+
+// ==========================================
+// API TEST FUNCTION
+// ==========================================
+
+
+void testApiConnection() {
+  if (!wifiManager.isConnected()) {
+    Serial.println("API test skipped: Wi-Fi disconnected");
+    return;
+  }
+
+  String payload = R"({
+    "deviceId": "terminal-001",
+    "readerId": "outside-reader",
+    "credentialType": "RFID",
+    "credential": "01:02:03:04",
+    "direction": "ENTRY",
+    "requestId": "test-request-001"
+  })";
+
+  int httpCode;
+  String response;
+  String error;
+
+  bool success = apiClient.postJson(
+    "https://httpbin.org/post",
+    payload,
+    httpCode,
+    response,
+    error
+  );
+
+  Serial.println();
+  Serial.println("========== API TEST ==========");
+
+  if (success && httpCode == 200) {
+    Serial.println("API TEST SUCCESSFUL");
+    Serial.println("The server received our JSON request.");
+  } else {
+    Serial.println("API TEST FAILED");
+    Serial.println(error);
+  }
+
+  Serial.println("==============================");
+}
+
+
+
+
+
 
 // ==========================================
 // SETUP
@@ -181,8 +243,11 @@ void loop() {
     "INSIDE",
     insideLastScanAt
   );
-  
 
+  if (!apiTestCompleted && wifiManager.isConnected()) {
+    apiTestCompleted = true;
+    testApiConnection();
+  }
 
 }
 
